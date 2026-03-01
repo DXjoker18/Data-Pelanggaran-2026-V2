@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-command-primary: var(--command-primary, #020617);
+  --color-command-secondary: #0f172a;
+  --color-command-accent: var(--command-accent, #10b981);
+  --color-command-warning: #f59e0b;
+  --color-command-danger: #ef4444;
+  --color-command-info: #3b82f6;
+  --color-command-purple: #8b5cf6;
+
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s infinite;
+  --animate-pop: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+  --animate-slide-up: slideUp 0.5s ease-out forwards;
+  --animate-scan: scan 8s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+    50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.5); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.98); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes scan {
+    0% { top: -10%; }
+    100% { top: 110%; }
+  }
+}
+
+@layer components {
+  .army-gradient {
+    background: var(--command-bg-gradient, linear-gradient(to bottom right, #10b981, #059669));
+  }
+}
